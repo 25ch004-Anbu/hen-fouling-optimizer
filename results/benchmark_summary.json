@@ -1,0 +1,235 @@
+{
+  "provenance": {
+    "parameters": "literature-parameter",
+    "estimation_log": "synthetic-disturbance",
+    "simulation": "mechanistic"
+  },
+  "clean_point": {
+    "T_preheat_out_C": 236.524,
+    "Q_preheat_MW": 33.559,
+    "Q_furnace_MW": 3.881,
+    "max_unit_eb_rel_err": 1.0418541282226325e-15,
+    "network_eb_rel_err": 6.660470459193248e-16
+  },
+  "estimation": {
+    "sigma_T_K": 0.5,
+    "mean_naive_rel_rmse_pct": 11.834,
+    "mean_ekf_rel_rmse_pct": 3.615,
+    "mean_rts_rel_rmse_pct": 1.885,
+    "per_unit_rel_rmse_pct": {
+      "E1": {
+        "naive": 28.078,
+        "ekf": 8.455,
+        "rts": 4.233
+      },
+      "E2": {
+        "naive": 9.198,
+        "ekf": 3.406,
+        "rts": 1.461
+      },
+      "E3": {
+        "naive": 8.67,
+        "ekf": 2.516,
+        "rts": 1.482
+      },
+      "E4": {
+        "naive": 6.952,
+        "ekf": 2.365,
+        "rts": 1.59
+      },
+      "E5": {
+        "naive": 6.271,
+        "ekf": 1.333,
+        "rts": 0.659
+      }
+    }
+  },
+  "milp": {
+    "termination": "optimal",
+    "solver_time_s": 13.356,
+    "n_passes": 2,
+    "predicted_cost_usd": 4039879.89,
+    "linearization_gap_pct": 1.636,
+    "clean_weeks": {
+      "E1": [
+        28
+      ],
+      "E2": [
+        13,
+        26,
+        39
+      ],
+      "E3": [
+        14,
+        27,
+        40
+      ],
+      "E4": [
+        11,
+        21,
+        31,
+        42
+      ],
+      "E5": [
+        8,
+        15,
+        22,
+        30,
+        38,
+        46
+      ]
+    }
+  },
+  "schedules": {
+    "No-Clean": {
+      "n_cleans": 0,
+      "total_cost_usd": 5854172.99,
+      "fuel_cost_usd": 4492266.27,
+      "co2_cost_usd": 1320084.53,
+      "pumping_cost_usd": 41822.19,
+      "cleaning_cost_usd": 0.0,
+      "downtime_fixed_usd": 0.0,
+      "total_co2_tonnes": 24001.5
+    },
+    "Calendar-20w": {
+      "n_cleans": 12,
+      "total_cost_usd": 4366021.5,
+      "fuel_cost_usd": 3037563.29,
+      "co2_cost_usd": 892609.67,
+      "pumping_cost_usd": 36848.54,
+      "cleaning_cost_usd": 339000.0,
+      "downtime_fixed_usd": 60000.0,
+      "total_co2_tonnes": 16229.3
+    },
+    "Calendar-13w": {
+      "n_cleans": 18,
+      "total_cost_usd": 4197623.92,
+      "fuel_cost_usd": 2752823.19,
+      "co2_cost_usd": 808936.76,
+      "pumping_cost_usd": 35863.97,
+      "cleaning_cost_usd": 510000.0,
+      "downtime_fixed_usd": 90000.0,
+      "total_co2_tonnes": 14707.9
+    },
+    "HiGHS MILP": {
+      "n_cleans": 17,
+      "total_cost_usd": 3974864.57,
+      "fuel_cost_usd": 2590046.15,
+      "co2_cost_usd": 761103.56,
+      "pumping_cost_usd": 35714.85,
+      "cleaning_cost_usd": 503000.0,
+      "downtime_fixed_usd": 85000.0,
+      "total_co2_tonnes": 13838.2
+    }
+  },
+  "sensitivity": {
+    "fouling_scale": [
+      {
+        "fouling_scale": 0.5,
+        "vs_noclean_kusd": 1132.7835645508878,
+        "vs_cal13_kusd": 215.00920187413786,
+        "cleans": 11
+      },
+      {
+        "fouling_scale": 0.75,
+        "vs_noclean_kusd": 1577.5225905269533,
+        "vs_cal13_kusd": 192.4327844247683,
+        "cleans": 16
+      },
+      {
+        "fouling_scale": 1.0,
+        "vs_noclean_kusd": 1877.350267308661,
+        "vs_cal13_kusd": 220.8011902483413,
+        "cleans": 17
+      },
+      {
+        "fouling_scale": 1.25,
+        "vs_noclean_kusd": 2066.9461832654524,
+        "vs_cal13_kusd": 256.46186777818485,
+        "cleans": 20
+      },
+      {
+        "fouling_scale": 1.5,
+        "vs_noclean_kusd": 2187.5482659885856,
+        "vs_cal13_kusd": 301.1470217724936,
+        "cleans": 21
+      },
+      {
+        "fouling_scale": 2.0,
+        "vs_noclean_kusd": 2268.00810458659,
+        "vs_cal13_kusd": 386.3072832289934,
+        "cleans": 26
+      }
+    ],
+    "fuel_price": [
+      {
+        "fuel_price_usd_gj": 6.0,
+        "vs_noclean_kusd": 1069.599458454507,
+        "vs_cal13_kusd": 158.52598830791842,
+        "cleans": 15
+      },
+      {
+        "fuel_price_usd_gj": 8.0,
+        "vs_noclean_kusd": 1423.8196072281269,
+        "vs_cal13_kusd": 181.4236451198794,
+        "cleans": 16
+      },
+      {
+        "fuel_price_usd_gj": 10.5,
+        "vs_noclean_kusd": 1877.350267308661,
+        "vs_cal13_kusd": 220.8011902483413,
+        "cleans": 17
+      },
+      {
+        "fuel_price_usd_gj": 13.0,
+        "vs_noclean_kusd": 2343.0697763323647,
+        "vs_cal13_kusd": 272.3675843199724,
+        "cleans": 19
+      },
+      {
+        "fuel_price_usd_gj": 16.0,
+        "vs_noclean_kusd": 2909.7107435596463,
+        "vs_cal13_kusd": 342.0248136047637,
+        "cleans": 21
+      }
+    ],
+    "clean_cost_scale": [
+      {
+        "clean_cost_scale": 0.5,
+        "vs_noclean_kusd": 2178.336776809336,
+        "vs_cal13_kusd": 266.7876997490162,
+        "cleans": 22
+      },
+      {
+        "clean_cost_scale": 0.75,
+        "vs_noclean_kusd": 2014.6328040598914,
+        "vs_cal13_kusd": 230.583726999572,
+        "cleans": 20
+      },
+      {
+        "clean_cost_scale": 1.0,
+        "vs_noclean_kusd": 1877.350267308661,
+        "vs_cal13_kusd": 220.8011902483413,
+        "cleans": 17
+      },
+      {
+        "clean_cost_scale": 1.25,
+        "vs_noclean_kusd": 1750.077403302624,
+        "vs_cal13_kusd": 221.02832624230442,
+        "cleans": 16
+      },
+      {
+        "clean_cost_scale": 1.5,
+        "vs_noclean_kusd": 1632.327403302624,
+        "vs_cal13_kusd": 230.77832624230442,
+        "cleans": 16
+      },
+      {
+        "clean_cost_scale": 2.0,
+        "vs_noclean_kusd": 1453.6264781440414,
+        "vs_cal13_kusd": 307.0774010837218,
+        "cleans": 11
+      }
+    ]
+  }
+}
