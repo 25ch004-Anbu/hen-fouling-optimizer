@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "hen-fouling-optimizer: 5-HEX Crude-Preheat Fouling Twin and MILP Cleaning Scheduler"
+message: "If you use this software in research or teaching, please cite it using these metadata."
+type: software
+authors:
+  - alias: "25ch004-Anbu"
+repository-code: "https://github.com/25ch004-Anbu/hen-fouling-optimizer"
+url: "https://github.com/25ch004-Anbu/hen-fouling-optimizer"
+license: MIT
+keywords:
+  - heat-exchanger-network
+  - fouling
+  - milp
+  - pyomo
+  - highs
+  - predictive-maintenance
+  - energy-efficiency
+  - chemical-engineering

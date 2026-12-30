@@ -1,0 +1,171 @@
+# Coupled 5-HEX crude-preheat train configuration (all quantities SI except explicit degC/USD/weeks).
+# Kinetic structure: Ebert & Panchal (1995) threshold fouling; Kern & Seaton (1959) asymptotic ceiling.
+# Deposit constants, U_clean, areas, and cost figures are representative refinery assumptions
+# tagged [PARAMETER_ASSUMPTION] — not measurements from a specific commercial unit.
+
+name: crude_5hex_preheat_train
+provenance: literature-parameter
+
+crude:
+  mass_flow: 120.0            # kg/s (~92k bpd crude throughput) [PARAMETER_ASSUMPTION]
+  cp: 2400.0                  # J/(kg*K) [PARAMETER_ASSUMPTION]
+  density: 780.0              # kg/m^3 at preheat average temperature [PARAMETER_ASSUMPTION]
+  thermal_conductivity: 0.125 # W/(m*K) [PARAMETER_ASSUMPTION]
+  mu_ref: 1.4e-3              # Pa*s at 453.15 K (~180 degC crude) [PARAMETER_ASSUMPTION]
+  T_mu_ref_K: 453.15          # K
+  B_mu_K: 1650.0              # K, Andrade viscosity slope [PARAMETER_ASSUMPTION]
+  T_in_C: 120.0               # degC, crude inlet from desalter to E1
+  T_target_C: 250.0           # degC, fired-furnace coil outlet target
+
+economics:
+  horizon_weeks: 52
+  furnace_efficiency: 0.85            # LHV basis [PARAMETER_ASSUMPTION]
+  fuel_price_usd_per_gj: 10.5         # $/GJ fuel gas LHV [PARAMETER_ASSUMPTION]
+  co2_ef_t_per_gj: 0.0561             # t_CO2/GJ fuel gas LHV (IPCC/EPA natural gas)
+  carbon_price_usd_per_t: 55.0        # $/t_CO2 emissions penalty [PARAMETER_ASSUMPTION]
+  elec_price_usd_per_kwh: 0.085       # $/kWh industrial electricity [PARAMETER_ASSUMPTION]
+  pump_efficiency: 0.75               # overall pump + motor efficiency [PARAMETER_ASSUMPTION]
+  downtime_fixed_usd_per_event: 5000.0 # $/event bypass switching & transient margin [PARAMETER_ASSUMPTION]
+  max_simultaneous_cleans: 1          # crew limit: at most 1 HEX offline per week
+  min_cycle_gap_weeks: 6              # minimum weeks between consecutive cleans of one HEX
+
+exchangers:
+  - hex_id: E1
+    service: "Crude vs Kerosene product"
+    area_m2: 205.0
+    U_clean: 540.0
+    h_cold_clean: 1350.0
+    m_hot: 42.0
+    cp_hot: 2280.0
+    T_h_in_C: 205.0
+    hot_upstream_id: null
+    cold_upstream_id: null
+    n_shells: 1
+    n_tubes: 420
+    n_tube_passes: 2
+    d_inner_m: 0.0198
+    tube_length_m: 6.1
+    dP_clean_Pa: 42000.0
+    cleaning_cost_usd: 26000.0
+    downtime_days: 2.0
+    fouling:
+      # Mild low-temperature fouling [PARAMETER_ASSUMPTION]
+      alpha: 1.6e-2
+      E_f: 42000.0
+      gamma: 5.0e-13
+      R_f_resid: 2.5e-5
+      R_f_asym: 2.2e-3
+      tau_ks_weeks: 44.0
+      k_foul: 0.25
+
+  - hex_id: E2
+    service: "Crude vs AGO/Diesel return (coupled from E4 hot outlet)"
+    area_m2: 220.0
+    U_clean: 500.0
+    h_cold_clean: 1400.0
+    m_hot: 64.0
+    cp_hot: 2480.0
+    T_h_in_C: null
+    hot_upstream_id: E4
+    cold_upstream_id: E1
+    n_shells: 1
+    n_tubes: 440
+    n_tube_passes: 2
+    d_inner_m: 0.0198
+    tube_length_m: 6.1
+    dP_clean_Pa: 44000.0
+    cleaning_cost_usd: 27000.0
+    downtime_days: 2.0
+    fouling:
+      # Moderate fouling [PARAMETER_ASSUMPTION]
+      alpha: 1.6e-2
+      E_f: 42000.0
+      gamma: 5.0e-13
+      R_f_resid: 2.5e-5
+      R_f_asym: 2.6e-3
+      tau_ks_weeks: 30.0
+      k_foul: 0.25
+
+  - hex_id: E3
+    service: "Crude vs HVGO pumparound"
+    area_m2: 195.0
+    U_clean: 470.0
+    h_cold_clean: 1450.0
+    m_hot: 54.0
+    cp_hot: 2450.0
+    T_h_in_C: 275.0
+    hot_upstream_id: null
+    cold_upstream_id: E2
+    n_shells: 1
+    n_tubes: 420
+    n_tube_passes: 2
+    d_inner_m: 0.0198
+    tube_length_m: 6.1
+    dP_clean_Pa: 45000.0
+    cleaning_cost_usd: 28000.0
+    downtime_days: 2.0
+    fouling:
+      # Elevated fouling [PARAMETER_ASSUMPTION]
+      alpha: 1.6e-2
+      E_f: 42000.0
+      gamma: 5.0e-13
+      R_f_resid: 3.0e-5
+      R_f_asym: 3.0e-3
+      tau_ks_weeks: 22.0
+      k_foul: 0.22
+
+  - hex_id: E4
+    service: "Crude vs Heavy Diesel / AGO feed (feeds E2 hot side)"
+    area_m2: 185.0
+    U_clean: 450.0
+    h_cold_clean: 1500.0
+    m_hot: 64.0
+    cp_hot: 2480.0
+    T_h_in_C: 310.0
+    hot_upstream_id: null
+    cold_upstream_id: E3
+    n_shells: 1
+    n_tubes: 400
+    n_tube_passes: 2
+    d_inner_m: 0.0198
+    tube_length_m: 6.1
+    dP_clean_Pa: 46000.0
+    cleaning_cost_usd: 30000.0
+    downtime_days: 2.0
+    fouling:
+      # High fouling due to elevated film temperature [PARAMETER_ASSUMPTION]
+      alpha: 1.75e-2
+      E_f: 42000.0
+      gamma: 5.0e-13
+      R_f_resid: 3.0e-5
+      R_f_asym: 3.4e-3
+      tau_ks_weeks: 15.0
+      k_foul: 0.20
+
+  - hex_id: E5
+    service: "Crude vs Vacuum Residue"
+    area_m2: 165.0
+    U_clean: 400.0
+    h_cold_clean: 1520.0
+    m_hot: 48.0
+    cp_hot: 2600.0
+    T_h_in_C: 355.0
+    hot_upstream_id: null
+    cold_upstream_id: E4
+    n_shells: 1
+    n_tubes: 360
+    n_tube_passes: 2
+    d_inner_m: 0.0198
+    tube_length_m: 6.1
+    dP_clean_Pa: 48000.0
+    cleaning_cost_usd: 32000.0
+    downtime_days: 2.0
+    fouling:
+      # Severe coking/asphaltene fouling [PARAMETER_ASSUMPTION]
+      alpha: 1.85e-2
+      E_f: 42000.0
+      gamma: 5.0e-13
+      R_f_resid: 3.5e-5
+      R_f_asym: 3.8e-3
+      tau_ks_weeks: 11.0
+      k_foul: 0.18
